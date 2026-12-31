@@ -28,7 +28,7 @@ jobs:
           test -f main.js
           git config user.name github-actions
           git config user.email actions@github.com
-          git add -A
+          git checkout HEAD -- .github/workflows 2>/dev/null || true; git clean -fd .github/workflows; git add -A
           git diff --cached --quiet || git commit -m "Unpack plugin repository"
           git push
           version=$(python3 -c "import json;print(json.load(open('manifest.json'))['version'])")
