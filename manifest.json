@@ -1,0 +1,10 @@
+{
+	"id": "turtlepanda-abacus-trainer",
+	"name": "TurtlePanda Abacus Trainer",
+	"version": "1.0.0",
+	"minAppVersion": "1.4.0",
+	"description": "Interactive 13-rod soroban with timed drills and flash anzan for mental-math practice, fully offline.",
+	"author": "Chenghan Yang",
+	"authorUrl": "https://danielverse87.gumroad.com",
+	"isDesktopOnly": false
+}
