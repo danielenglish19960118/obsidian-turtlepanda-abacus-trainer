@@ -1,0 +1,37 @@
+name: Unpack and release
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack and release
+        run: |
+          set -e
+          shopt -s nullglob
+          zips=(*.zip)
+          if [ ${#zips[@]} -gt 0 ]; then
+            mkdir -p /tmp/unpack
+            for z in "${zips[@]}"; do unzip -oq "$z" -d /tmp/unpack; rm "$z"; done
+            manifest=$(find /tmp/unpack -name manifest.json -print -quit)
+            test -n "$manifest"
+            src=$(dirname "$manifest")
+            rm -rf "$src/.git" /tmp/unpack/__MACOSX
+            cp -a "$src"/. ./
+          fi
+          ls -la
+          test -f manifest.json
+          test -f main.js
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m "Unpack plugin repository"
+          git push
+          version=$(python3 -c "import json;print(json.load(open('manifest.json'))['version'])")
+          assets="main.js manifest.json"
+          if [ -f styles.css ]; then assets="$assets styles.css"; fi
+          if gh release view "$version" >/dev/null 2>&1; then gh release upload "$version" $assets --clobber; else gh release create "$version" $assets --title "$version" --notes "Release $version"; fi
