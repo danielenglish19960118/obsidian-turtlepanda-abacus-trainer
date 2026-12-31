@@ -31,13 +31,13 @@ Release assets are built and attested by GitHub Actions (`.github/workflows/rele
 
 ## Usage
 
-1. Click the **calculator ribbon icon**, or run the command **TurtlePanda Abacus Trainer: Open TurtlePanda Abacus Trainer**, to open the sidebar.
+1. Click the **calculator ribbon icon**, or run the command **TurtlePanda Abacus Trainer: Open trainer**, to open the sidebar.
 2. Click beads on the 13-rod soroban: the upper bead counts 5, each lower bead counts 1. Clicking a lower bead sets that many beads on the rod; clicking the topmost set bead again clears back. The live **Value** readout shows the number on the board (rightmost rod = ones).
-3. Pick a drill level (Level 1: 1-digit addition … Level 8: mixed timed), click **New question**, type your answer, and click **Check**. Your score and elapsed time are shown after each answer.
+3. Pick a drill level (Level 1: 1-digit addition … Level 8: mixed timed), click **New drill**, type your answer, and click **Check**. Your score and elapsed time are shown after each answer.
 4. Click **Flash anzan** to watch three numbers flash on the board (900 ms each), then enter their sum and click **Check**.
 
 ## Privacy
-Fully offline. The plugin makes no network requests, needs no account or API key, and stores no data outside your vault. Text you audit never leaves your device.
+Fully offline. The plugin makes no network requests, needs no account or API key, and stores no data outside your vault. Your practice data never leaves your device.
 
 ## Limits
 Practice tool only — no exam, admission, or score guarantee. The full TurtlePanda Abacus Trainer (12 bilingual lessons, offline app) is Personal US$99 / Family-Classroom US$199 / Institution US$499 one-time: https://danielverse87.gumroad.com/l/turtlepanda-abacus-trainer

@@ -1,18 +1,23 @@
 {
-  "name": "turtlepanda-abacus-trainer",
-  "version": "1.0.2",
-  "description": "Interactive 13-rod soroban with timed drills and flash anzan for mental-math practice, fully offline.",
-  "main": "main.js",
-  "scripts": {
-    "dev": "node esbuild.config.mjs",
-    "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
-    "test": "node test.js"
-  },
-  "license": "MIT",
-  "devDependencies": {
-    "@types/node": "^20.0.0",
-    "esbuild": "^0.24.0",
-    "obsidian": "latest",
-    "typescript": "^5.0.0"
-  }
+	"name": "turtlepanda-abacus-trainer",
+	"version": "1.0.3",
+	"description": "Interactive 13-rod soroban with timed drills and flash anzan for mental-math practice, fully offline.",
+	"main": "main.js",
+	"scripts": {
+		"dev": "node esbuild.config.mjs",
+		"build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+		"test": "node test.js",
+		"lint": "eslint src/main.ts"
+	},
+	"license": "MIT",
+	"devDependencies": {
+		"@types/node": "^20.0.0",
+		"@typescript-eslint/eslint-plugin": "^8.0.0",
+		"@typescript-eslint/parser": "^8.0.0",
+		"esbuild": "^0.24.0",
+		"eslint": "^9.0.0",
+		"eslint-plugin-obsidianmd": "^0.6.0",
+		"obsidian": "latest",
+		"typescript": "^5.0.0"
+	}
 }
